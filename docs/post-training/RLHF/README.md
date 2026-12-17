@@ -4,7 +4,7 @@
 
 | 阅读目标 | 文档 |
 |---|---|
-| 原论文的推导、任务、实验和消融 | [DPO 论文精炼](DPO/DPO详解.md) · [补充解读](DPO/DPO解读.md) · [全文中英对照](DPO/zh.md) |
+| 原论文的推导、任务、实验和消融 | [DPO 论文精炼](DPO/DPO详解.md) · [全文中英对照](DPO/zh.md) |
 | 实践中的参考模型、β、四个 log-prob、长度与偏好数据 | [DPO 精讲](DPO精讲.md) |
 | 同题采样、优势、old／reference policy、裁剪、KL 与后续变体 | [GRPO 精讲](GRPO精讲.md) |
 | GRPO 的原始提出与数学实验 | [DeepSeekMath](../../llm/DeepSeek/DeepSeekMath/DeepSeekMath详解.md) |

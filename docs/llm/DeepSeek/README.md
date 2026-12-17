@@ -2,9 +2,9 @@
 
 截至 **2026-10-22**，按 [DeepSeek 官方 GitHub](https://github.com/deepseek-ai)、[官方 Hugging Face 论文列表](https://huggingface.co/deepseek-ai/papers)及原论文作者机构交叉整理，收录 **35 篇官方报告及 DeepSeek 参与主导的研究**。同篇论文的 arXiv 修订合并；V3.2-Exp 是独立的官方短报告，与正式 V3.2 分开。范围包括早期联合研究 DreamCraft3D，也包括 Cordis 这样的软件基础工作，不只限于带 DeepSeek 名称的模型。
 
-每篇的“精炼”顺着原文覆盖方法、实验与边界；“解读”用于补充直觉、实现条件和跨论文比较。中英对照按英文段落后紧跟中文组织，只在有全文改写许可的材料中提供，保留原公式、图表及书目。中文以机器初译为底稿，已做术语整理和结构核对，**尚未逐句人工审定**。未获全文翻译许可的条目提供精炼、解读和官方入口，不以摘要替代全文。
+每篇的“精炼”顺着原文覆盖方法、实验与边界，实现条件和跨论文比较在对应章节标作「补充分析」。中英对照按英文段落后紧跟中文组织，只在有全文改写许可的材料中提供，保留原公式、图表及书目。中文以机器初译为底稿，已做术语整理和结构核对，**尚未逐句人工审定**。未获全文翻译许可的条目提供阅读报告和官方入口，不以摘要替代全文。
 
-Notion 原始页面归于 Paper，DOMAIN 为 LLM，TAG 为 DeepSeek；[LLM → Model Series](https://www.notion.so/1082a8d3bde24834a7f69559635458e0) 的 DeepSeek tab 以四级标题按 LLM、OCR、多模态、数学/证明、架构与系统等主题分组，只放论文原页引用。Notion 展示精炼正文与置顶的补充解读子页，不同步翻译。已有个人内容保留，后续修订只更新已导入区域，避免重复追加整篇。
+Notion 原始页面归于 Paper，DOMAIN 为 LLM，TAG 为 DeepSeek；[LLM → Model Series](https://www.notion.so/1082a8d3bde24834a7f69559635458e0) 的 DeepSeek tab 以四级标题按 LLM、OCR、多模态、数学/证明、架构与系统等主题分组，只放论文原页引用。Notion 展示含补充分析的单页正文，不同步翻译。已有个人内容保留，后续修订只更新已导入区域，避免重复追加整篇。
 
 ## 建议怎样串起来读
 
@@ -17,61 +17,61 @@ Notion 原始页面归于 Paper，DOMAIN 为 LLM，TAG 为 DeepSeek；[LLM → M
 
 | 论文 | 阅读内容 | 中英对照 | 原文／Notion |
 |---|---|---|---|
-| DeepSeek-LLM | [精炼](DeepSeek-LLM/DeepSeek-LLM详解.md) · [解读](DeepSeek-LLM/DeepSeek-LLM解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.02954) · [Notion](https://www.notion.so/401a174c-d8c6-812b-8b10-e223c913a05f) |
-| DeepSeek-V2 | [精炼](DeepSeek-V2/DeepSeek-V2详解.md) · [解读](DeepSeek-V2/DeepSeek-V2解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2405.04434) · [Notion](https://www.notion.so/401a174c-d8c6-8189-8708-ec5b60f349a1) |
-| DeepSeek-V3 | [精炼](DeepSeek-V3/DeepSeek-V3详解.md) · [解读](DeepSeek-V3/DeepSeek-V3解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2412.19437) · [Notion](https://www.notion.so/401a174c-d8c6-81a9-8c27-c0364f4d41d0) |
-| DeepSeek-R1 | [精炼](DeepSeek-R1/DeepSeek-R1详解.md) · [解读](DeepSeek-R1/DeepSeek-R1解读.md) | [全文对照](DeepSeek-R1/zh.md)，官方 v1 | [原文](https://arxiv.org/abs/2501.12948) · [Notion](https://www.notion.so/401a174c-d8c6-81f7-aba0-e541a112b4fa) |
-| DeepSeek-V3.2-Exp | [精炼](DeepSeek-V3.2-Exp/DeepSeek-V3.2-Exp详解.md) · [解读](DeepSeek-V3.2-Exp/DeepSeek-V3.2-Exp解读.md) | [全文对照](DeepSeek-V3.2-Exp/zh.md) | [原文](https://github.com/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/DeepSeek_V3_2.pdf) · [Notion](https://www.notion.so/401a174c-d8c6-8159-81cc-ccd677905cc9) |
-| DeepSeek-V3.2 | [精炼](DeepSeek-V3.2/DeepSeek-V3.2详解.md) · [解读](DeepSeek-V3.2/DeepSeek-V3.2解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2512.02556) · [Notion](https://www.notion.so/401a174c-d8c6-8105-8c43-c07d288705d4) |
-| DeepSeek-V4 | [精炼](DeepSeek-V4/DeepSeek-V4详解.md) · [解读](DeepSeek-V4/DeepSeek-V4解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2606.19348) · [Notion](https://www.notion.so/401a174c-d8c6-81e8-9473-de375cd157f7) |
-| DeepSeek-V4.1-Flash | [精炼](DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash详解.md) · [解读](DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2609.19969) · [Notion](https://www.notion.so/401a174c-d8c6-8107-b482-cd4b8f45dfdf) |
+| DeepSeek-LLM | [精炼](DeepSeek-LLM/DeepSeek-LLM详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.02954) · [Notion](https://www.notion.so/401a174c-d8c6-812b-8b10-e223c913a05f) |
+| DeepSeek-V2 | [精炼](DeepSeek-V2/DeepSeek-V2详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2405.04434) · [Notion](https://www.notion.so/401a174c-d8c6-8189-8708-ec5b60f349a1) |
+| DeepSeek-V3 | [精炼](DeepSeek-V3/DeepSeek-V3详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2412.19437) · [Notion](https://www.notion.so/401a174c-d8c6-81a9-8c27-c0364f4d41d0) |
+| DeepSeek-R1 | [精炼](DeepSeek-R1/DeepSeek-R1详解.md) | [全文对照](DeepSeek-R1/zh.md)，官方 v1 | [原文](https://arxiv.org/abs/2501.12948) · [Notion](https://www.notion.so/401a174c-d8c6-81f7-aba0-e541a112b4fa) |
+| DeepSeek-V3.2-Exp | [精炼](DeepSeek-V3.2-Exp/DeepSeek-V3.2-Exp详解.md) | [全文对照](DeepSeek-V3.2-Exp/zh.md) | [原文](https://github.com/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/DeepSeek_V3_2.pdf) · [Notion](https://www.notion.so/401a174c-d8c6-8159-81cc-ccd677905cc9) |
+| DeepSeek-V3.2 | [精炼](DeepSeek-V3.2/DeepSeek-V3.2详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2512.02556) · [Notion](https://www.notion.so/401a174c-d8c6-8105-8c43-c07d288705d4) |
+| DeepSeek-V4 | [精炼](DeepSeek-V4/DeepSeek-V4详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2606.19348) · [Notion](https://www.notion.so/401a174c-d8c6-81e8-9473-de375cd157f7) |
+| DeepSeek-V4.1-Flash | [精炼](DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2609.19969) · [Notion](https://www.notion.so/401a174c-d8c6-8107-b482-cd4b8f45dfdf) |
 
 ## 代码、数学与形式化证明
 
 | 论文 | 阅读内容 | 中英对照 | 原文／Notion |
 |---|---|---|---|
-| DeepSeek-Coder | [精炼](DeepSeek-Coder/DeepSeek-Coder详解.md) · [解读](DeepSeek-Coder/DeepSeek-Coder解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.14196) · [Notion](https://www.notion.so/401a174c-d8c6-81b6-b193-df0e424bc011) |
-| DeepSeek-Coder-V2 | [精炼](DeepSeek-Coder-V2/DeepSeek-Coder-V2详解.md) · [解读](DeepSeek-Coder-V2/DeepSeek-Coder-V2解读.md) | [全文对照](DeepSeek-Coder-V2/zh.md) | [原文](https://arxiv.org/abs/2406.11931) · [Notion](https://www.notion.so/401a174c-d8c6-81a9-95dd-c4e69973e411) |
-| DeepSeekMath | [精炼](DeepSeekMath/DeepSeekMath详解.md) · [解读](DeepSeekMath/DeepSeekMath解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2402.03300) · [Notion](https://www.notion.so/401a174c-d8c6-819a-9b89-e12ff22f0d02) |
-| DeepSeekMath-V2 | [精炼](DeepSeekMath-V2/DeepSeekMath-V2详解.md) · [解读](DeepSeekMath-V2/DeepSeekMath-V2解读.md) | [全文对照](DeepSeekMath-V2/zh.md) | [原文](https://arxiv.org/abs/2511.22570) · [Notion](https://www.notion.so/401a174c-d8c6-81d5-862a-ea78606a986b) |
-| DeepSeek-Prover | [精炼](DeepSeek-Prover/DeepSeek-Prover详解.md) · [解读](DeepSeek-Prover/DeepSeek-Prover解读.md) | [全文对照](DeepSeek-Prover/zh.md) | [原文](https://arxiv.org/abs/2405.14333) · [Notion](https://www.notion.so/401a174c-d8c6-81cf-80f9-ca0a1fc8cfe1) |
-| DeepSeek-Prover-V1.5 | [精炼](DeepSeek-Prover-V1.5/DeepSeek-Prover-V1.5详解.md) · [解读](DeepSeek-Prover-V1.5/DeepSeek-Prover-V1.5解读.md) | [全文对照](DeepSeek-Prover-V1.5/zh.md) | [原文](https://arxiv.org/abs/2408.08152) · [Notion](https://www.notion.so/401a174c-d8c6-8186-8ad5-c8fbdc83157c) |
-| DeepSeek-Prover-V2 | [精炼](DeepSeek-Prover-V2/DeepSeek-Prover-V2详解.md) · [解读](DeepSeek-Prover-V2/DeepSeek-Prover-V2解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2504.21801) · [Notion](https://www.notion.so/401a174c-d8c6-8124-9c16-f10b7195d634) |
+| DeepSeek-Coder | [精炼](DeepSeek-Coder/DeepSeek-Coder详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.14196) · [Notion](https://www.notion.so/401a174c-d8c6-81b6-b193-df0e424bc011) |
+| DeepSeek-Coder-V2 | [精炼](DeepSeek-Coder-V2/DeepSeek-Coder-V2详解.md) | [全文对照](DeepSeek-Coder-V2/zh.md) | [原文](https://arxiv.org/abs/2406.11931) · [Notion](https://www.notion.so/401a174c-d8c6-81a9-95dd-c4e69973e411) |
+| DeepSeekMath | [精炼](DeepSeekMath/DeepSeekMath详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2402.03300) · [Notion](https://www.notion.so/401a174c-d8c6-819a-9b89-e12ff22f0d02) |
+| DeepSeekMath-V2 | [精炼](DeepSeekMath-V2/DeepSeekMath-V2详解.md) | [全文对照](DeepSeekMath-V2/zh.md) | [原文](https://arxiv.org/abs/2511.22570) · [Notion](https://www.notion.so/401a174c-d8c6-81d5-862a-ea78606a986b) |
+| DeepSeek-Prover | [精炼](DeepSeek-Prover/DeepSeek-Prover详解.md) | [全文对照](DeepSeek-Prover/zh.md) | [原文](https://arxiv.org/abs/2405.14333) · [Notion](https://www.notion.so/401a174c-d8c6-81cf-80f9-ca0a1fc8cfe1) |
+| DeepSeek-Prover-V1.5 | [精炼](DeepSeek-Prover-V1.5/DeepSeek-Prover-V1.5详解.md) | [全文对照](DeepSeek-Prover-V1.5/zh.md) | [原文](https://arxiv.org/abs/2408.08152) · [Notion](https://www.notion.so/401a174c-d8c6-8186-8ad5-c8fbdc83157c) |
+| DeepSeek-Prover-V2 | [精炼](DeepSeek-Prover-V2/DeepSeek-Prover-V2详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2504.21801) · [Notion](https://www.notion.so/401a174c-d8c6-8124-9c16-f10b7195d634) |
 
 ## 多模态、图像生成与文档理解
 
 | 论文 | 阅读内容 | 中英对照 | 原文／Notion |
 |---|---|---|---|
-| DeepSeek-VL | [精炼](DeepSeek-VL/DeepSeek-VL详解.md) · [解读](DeepSeek-VL/DeepSeek-VL解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2403.05525) · [Notion](https://www.notion.so/401a174c-d8c6-81fb-b77a-ccfbf2d69fdd) |
-| DeepSeek-VL2 | [精炼](DeepSeek-VL2/DeepSeek-VL2详解.md) · [解读](DeepSeek-VL2/DeepSeek-VL2解读.md) | [全文对照](DeepSeek-VL2/zh.md) | [原文](https://arxiv.org/abs/2412.10302) · [Notion](https://www.notion.so/401a174c-d8c6-8190-8f03-c350cdc14dd3) |
-| Janus | [精炼](Janus/Janus详解.md) · [解读](Janus/Janus解读.md) | [全文对照](Janus/zh.md) | [原文](https://arxiv.org/abs/2410.13848) · [Notion](https://www.notion.so/401a174c-d8c6-8168-8a03-eaec71b70ce4) |
-| JanusFlow | [精炼](JanusFlow/JanusFlow详解.md) · [解读](JanusFlow/JanusFlow解读.md) | [全文对照](JanusFlow/zh.md) | [原文](https://arxiv.org/abs/2411.07975) · [Notion](https://www.notion.so/401a174c-d8c6-81da-bc5f-df1fe018f366) |
-| Janus-Pro | [精炼](Janus-Pro/Janus-Pro详解.md) · [解读](Janus-Pro/Janus-Pro解读.md) | [全文对照](Janus-Pro/zh.md) | [原文](https://arxiv.org/abs/2501.17811) · [Notion](https://www.notion.so/401a174c-d8c6-8184-b97f-e69d3a61bf9a) |
-| DeepSeek-OCR | [精炼](DeepSeek-OCR/DeepSeek-OCR详解.md) · [解读](DeepSeek-OCR/DeepSeek-OCR解读.md) | [全文对照](DeepSeek-OCR/zh.md) | [原文](https://arxiv.org/abs/2510.18234) · [Notion](https://www.notion.so/401a174c-d8c6-81ae-92ec-d506d6ef8598) |
-| DeepSeek-OCR-2 | [精炼](DeepSeek-OCR-2/DeepSeek-OCR-2详解.md) · [解读](DeepSeek-OCR-2/DeepSeek-OCR-2解读.md) | [全文对照](DeepSeek-OCR-2/zh.md) | [原文](https://arxiv.org/abs/2601.20552) · [Notion](https://www.notion.so/401a174c-d8c6-81b4-8523-c509fb7e0c45) |
-| DreamCraft3D | [精炼](DreamCraft3D/DreamCraft3D详解.md) · [解读](DreamCraft3D/DreamCraft3D解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2310.16818) · [Notion](https://www.notion.so/401a174c-d8c6-81fe-9487-e47a306d689a) |
+| DeepSeek-VL | [精炼](DeepSeek-VL/DeepSeek-VL详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2403.05525) · [Notion](https://www.notion.so/401a174c-d8c6-81fb-b77a-ccfbf2d69fdd) |
+| DeepSeek-VL2 | [精炼](DeepSeek-VL2/DeepSeek-VL2详解.md) | [全文对照](DeepSeek-VL2/zh.md) | [原文](https://arxiv.org/abs/2412.10302) · [Notion](https://www.notion.so/401a174c-d8c6-8190-8f03-c350cdc14dd3) |
+| Janus | [精炼](Janus/Janus详解.md) | [全文对照](Janus/zh.md) | [原文](https://arxiv.org/abs/2410.13848) · [Notion](https://www.notion.so/401a174c-d8c6-8168-8a03-eaec71b70ce4) |
+| JanusFlow | [精炼](JanusFlow/JanusFlow详解.md) | [全文对照](JanusFlow/zh.md) | [原文](https://arxiv.org/abs/2411.07975) · [Notion](https://www.notion.so/401a174c-d8c6-81da-bc5f-df1fe018f366) |
+| Janus-Pro | [精炼](Janus-Pro/Janus-Pro详解.md) | [全文对照](Janus-Pro/zh.md) | [原文](https://arxiv.org/abs/2501.17811) · [Notion](https://www.notion.so/401a174c-d8c6-8184-b97f-e69d3a61bf9a) |
+| DeepSeek-OCR | [精炼](DeepSeek-OCR/DeepSeek-OCR详解.md) | [全文对照](DeepSeek-OCR/zh.md) | [原文](https://arxiv.org/abs/2510.18234) · [Notion](https://www.notion.so/401a174c-d8c6-81ae-92ec-d506d6ef8598) |
+| DeepSeek-OCR-2 | [精炼](DeepSeek-OCR-2/DeepSeek-OCR-2详解.md) | [全文对照](DeepSeek-OCR-2/zh.md) | [原文](https://arxiv.org/abs/2601.20552) · [Notion](https://www.notion.so/401a174c-d8c6-81b4-8523-c509fb7e0c45) |
+| DreamCraft3D | [精炼](DreamCraft3D/DreamCraft3D详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2310.16818) · [Notion](https://www.notion.so/401a174c-d8c6-81fe-9487-e47a306d689a) |
 
 ## 架构、适配与奖励建模
 
 | 论文 | 阅读内容 | 中英对照 | 原文／Notion |
 |---|---|---|---|
-| DeepSeekMoE | [精炼](DeepSeekMoE/DeepSeekMoE详解.md) · [解读](DeepSeekMoE/DeepSeekMoE解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.06066) · [Notion](https://www.notion.so/401a174c-d8c6-81e9-bd57-d03318ddd0c1) |
-| Loss-Free-Balancing | [精炼](Loss-Free-Balancing/Loss-Free-Balancing详解.md) · [解读](Loss-Free-Balancing/Loss-Free-Balancing解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2408.15664) · [Notion](https://www.notion.so/401a174c-d8c6-81d4-a66c-d790914979ae) |
-| ESFT | [精炼](ESFT/ESFT详解.md) · [解读](ESFT/ESFT解读.md) | [全文对照](ESFT/zh.md) | [原文](https://arxiv.org/abs/2407.01906) · [Notion](https://www.notion.so/401a174c-d8c6-81bd-9809-c184fd433608) |
-| Native-Sparse-Attention | [精炼](Native-Sparse-Attention/Native-Sparse-Attention详解.md) · [解读](Native-Sparse-Attention/Native-Sparse-Attention解读.md) | [全文对照](Native-Sparse-Attention/zh.md) | [原文](https://arxiv.org/abs/2502.11089) · [Notion](https://www.notion.so/401a174c-d8c6-8192-9d82-eb208efb83d2) |
-| mHC | [精炼](mHC/mHC详解.md) · [解读](mHC/mHC解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2512.24880) · [Notion](https://www.notion.so/401a174c-d8c6-8118-b400-dba1b4081d07) |
-| Engram | [精炼](Engram/Engram详解.md) · [解读](Engram/Engram解读.md) | [全文对照](Engram/zh.md) | [原文](https://arxiv.org/abs/2601.07372) · [Notion](https://www.notion.so/401a174c-d8c6-8161-9b40-e0e622d2cfce) |
-| DeepSeek-GRM | [精炼](DeepSeek-GRM/DeepSeek-GRM详解.md) · [解读](DeepSeek-GRM/DeepSeek-GRM解读.md) | [全文对照](DeepSeek-GRM/zh.md) | [原文](https://arxiv.org/abs/2504.02495) · [Notion](https://www.notion.so/401a174c-d8c6-8168-9a04-d38646b5cda2) |
+| DeepSeekMoE | [精炼](DeepSeekMoE/DeepSeekMoE详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2401.06066) · [Notion](https://www.notion.so/401a174c-d8c6-81e9-bd57-d03318ddd0c1) |
+| Loss-Free-Balancing | [精炼](Loss-Free-Balancing/Loss-Free-Balancing详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2408.15664) · [Notion](https://www.notion.so/401a174c-d8c6-81d4-a66c-d790914979ae) |
+| ESFT | [精炼](ESFT/ESFT详解.md) | [全文对照](ESFT/zh.md) | [原文](https://arxiv.org/abs/2407.01906) · [Notion](https://www.notion.so/401a174c-d8c6-81bd-9809-c184fd433608) |
+| Native-Sparse-Attention | [精炼](Native-Sparse-Attention/Native-Sparse-Attention详解.md) | [全文对照](Native-Sparse-Attention/zh.md) | [原文](https://arxiv.org/abs/2502.11089) · [Notion](https://www.notion.so/401a174c-d8c6-8192-9d82-eb208efb83d2) |
+| mHC | [精炼](mHC/mHC详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2512.24880) · [Notion](https://www.notion.so/401a174c-d8c6-8118-b400-dba1b4081d07) |
+| Engram | [精炼](Engram/Engram详解.md) | [全文对照](Engram/zh.md) | [原文](https://arxiv.org/abs/2601.07372) · [Notion](https://www.notion.so/401a174c-d8c6-8161-9b40-e0e622d2cfce) |
+| DeepSeek-GRM | [精炼](DeepSeek-GRM/DeepSeek-GRM详解.md) | [全文对照](DeepSeek-GRM/zh.md) | [原文](https://arxiv.org/abs/2504.02495) · [Notion](https://www.notion.so/401a174c-d8c6-8168-9a04-d38646b5cda2) |
 
 ## 训练、推理系统与软件基础
 
 | 论文 | 阅读内容 | 中英对照 | 原文／Notion |
 |---|---|---|---|
-| Fire-Flyer-AI-HPC | [精炼](Fire-Flyer-AI-HPC/Fire-Flyer-AI-HPC详解.md) · [解读](Fire-Flyer-AI-HPC/Fire-Flyer-AI-HPC解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2408.14158) · [Notion](https://www.notion.so/401a174c-d8c6-81db-9f07-dff7c8404ebb) |
-| DeepSeek-V3-Hardware | [精炼](DeepSeek-V3-Hardware/DeepSeek-V3-Hardware详解.md) · [解读](DeepSeek-V3-Hardware/DeepSeek-V3-Hardware解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2505.09343) · [Notion](https://www.notion.so/401a174c-d8c6-811c-929f-dbcd9969d846) |
-| DualPath | [精炼](DualPath/DualPath详解.md) · [解读](DualPath/DualPath解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2602.21548) · [Notion](https://www.notion.so/401a174c-d8c6-8196-8e24-e953fb25dc5a) |
-| DSpark | [精炼](DSpark/DSpark详解.md) · [解读](DSpark/DSpark解读.md) | [全文对照](DSpark/zh.md) | [原文](https://arxiv.org/abs/2607.05147) · [Notion](https://www.notion.so/401a174c-d8c6-819c-bfe0-f711091a06f1) |
-| Cordis | [精炼](Cordis/Cordis详解.md) · [解读](Cordis/Cordis解读.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2608.25512) · [Notion](https://www.notion.so/401a174c-d8c6-815c-b2ec-c47182790acb) |
+| Fire-Flyer-AI-HPC | [精炼](Fire-Flyer-AI-HPC/Fire-Flyer-AI-HPC详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2408.14158) · [Notion](https://www.notion.so/401a174c-d8c6-81db-9f07-dff7c8404ebb) |
+| DeepSeek-V3-Hardware | [精炼](DeepSeek-V3-Hardware/DeepSeek-V3-Hardware详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2505.09343) · [Notion](https://www.notion.so/401a174c-d8c6-811c-929f-dbcd9969d846) |
+| DualPath | [精炼](DualPath/DualPath详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2602.21548) · [Notion](https://www.notion.so/401a174c-d8c6-8196-8e24-e953fb25dc5a) |
+| DSpark | [精炼](DSpark/DSpark详解.md) | [全文对照](DSpark/zh.md) | [原文](https://arxiv.org/abs/2607.05147) · [Notion](https://www.notion.so/401a174c-d8c6-819c-bfe0-f711091a06f1) |
+| Cordis | [精炼](Cordis/Cordis详解.md) | 未提供（全文改写许可未确认） | [原文](https://arxiv.org/abs/2608.25512) · [Notion](https://www.notion.so/401a174c-d8c6-815c-b2ec-c47182790acb) |
 
 ## 版本与使用说明
 

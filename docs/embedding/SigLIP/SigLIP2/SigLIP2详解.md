@@ -2,7 +2,7 @@
 
 > SigLIP 2 在图文 sigmoid 目标上组合描述与定位训练、自蒸馏、遮挡预测和数据筛选，并提供保留宽高比的 NaFlex 变体。
 >
-> Michael Tschannen 等，2025 · [原论文](https://arxiv.org/abs/2502.14786v1) · [代码](https://github.com/google-research/big_vision) · [补充解读](SigLIP2解读.md)
+> Michael Tschannen 等，2025 · [原论文](https://arxiv.org/abs/2502.14786v1) · [代码](https://github.com/google-research/big_vision)
 
 ## 摘要
 
@@ -82,6 +82,8 @@ ImageNet、ImageNetV2、ReaL、ObjectNet 衡量分类与分布变化；COCO、Fl
 ![原文图 3：单一 NaFlex 检查点与多个固定分辨率模型的比较](figs/S2-F3-01.webp)
 
 评测额外加入 TextCaps、HierText、SciCap、Screen2Words。保持宽高比在文字、科学图和界面检索中有益，尤其 token 预算较小时；自然图像上，经过蒸馏的 B 级固定版本仍可能更强。NaFlex 在训练分辨率之间插值较好，外推到更高分辨率则较弱。
+
+**补充分析。** 固定图像块预算时，保留长宽比可以减少形变，但超宽页面仍可能被缩小到文字不可辨。可用相同预算分别测试方形裁剪、等比缩放和动态布局，按长宽比与最小文字高度分层，区分布局保留与分辨率提升的作用。
 
 ### 作为 VLM 的视觉编码器
 

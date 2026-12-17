@@ -2,7 +2,7 @@
 
 > 💡 V4.1-Flash把prompt的全局KV构建集中到前半网络，跨层复用缓存与索引，再结合条件记忆、视觉输入、低精度及Agent数据训练，降低长交互的预填充和存储成本。
 >
-> [论文](https://arxiv.org/abs/2609.19969) · [官方模型](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) · [补充解读](DeepSeek-V4.1-Flash解读.md)。按2026年9月报告版本记录。
+> [论文](https://arxiv.org/abs/2609.19969) · [官方模型](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)。按2026年9月报告版本记录。
 
 V4已经压缩序列维KV，但Agent仍频繁遇到新输入、缓存miss和多轮状态，prefill与跨层缓存成为下一步成本。V4.1-Flash用Causal Encoder-Decoder减少prompt通过后半网络的工作，再用CSA2在层维共享KV与稀疏选择；同时从预训练起接入图像和Engram。报告的另一条主线是可验证Agent任务和异步后训练基础设施，而非声称全新RL算法。效果需连同缓存近似、effort、harness和测试预算阅读，尤其bounded replay恢复的是近似状态，不是精确重放。
 
@@ -83,6 +83,8 @@ ViT先用约47B图文对做SigLIP式对比，最高224；再接4B MoE以236B tok
 miss时只重跑最后$W=128$ token，而不是理论精确恢复所需$LW$。重放prefix仅恢复SWA，已有global不重算覆盖；新suffix再生成两类cache。decoder同样只补最后W token以完成首个decode所需局部状态。
 
 **这是一种近似**：重放边界截掉更早的跨层SWA依赖，后续状态会随cache-hit位置改变，不是数学上batch/prefix完全不变。报告观察质量影响很小，不能改写成无损恢复。
+
+**补充分析。** 预填充阶段可跳过部分解码层计算，但局部窗口仍需恢复相应状态。比较完整重算和近似重放时，可固定前缀，记录首个生成位置的分布差异、后续任务成功率与首词元延迟。缓存容量还取决于条目数量、每条维度、精度与保存层数。
 
 ## Agent任务、异步RL与OPD
 

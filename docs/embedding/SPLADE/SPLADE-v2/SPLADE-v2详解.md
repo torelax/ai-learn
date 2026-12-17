@@ -2,7 +2,7 @@
 
 > SPLADE v2 保留词表空间的稀疏表示，用 max pooling、文档单侧编码和两轮蒸馏／难负例训练，改善检索质量与在线效率。
 >
-> Thibault Formal 等，2021 · [原论文](https://arxiv.org/abs/2109.10086v1) · [代码](https://github.com/naver/splade) · [补充解读](SPLADE-v2解读.md)
+> Thibault Formal 等，2021 · [原论文](https://arxiv.org/abs/2109.10086v1) · [代码](https://github.com/naver/splade)
 
 ## 摘要
 
@@ -55,6 +55,8 @@ w_j^{\max}(t)=\max_{i\in t}\log(1+\operatorname{ReLU}(w_{ij})). \tag{6}
 $$
 
 对于**每个词表词项**，分别选取所有输入位置中最大的激活，而不是从整篇文档只选一个词。sum 累计各位置的贡献，max 保留最强证据，输出仍是完整词表中的稀疏向量。后文默认使用 max，称 SPLADE-max。
+
+**补充分析。** 最大池化沿输入位置逐个词表维度进行。若两个位置对两个词项的权重分别为 (3, 0) 和 (1, 2)，池化结果为 (3, 2)。两个词项来自不同位置，同一词项重复出现也不会线性累加。文档侧预先扩展可以降低在线编码成本，但可能扩大倒排表。
 
 ### SPLADE 文档编码器
 

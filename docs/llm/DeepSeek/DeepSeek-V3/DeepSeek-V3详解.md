@@ -2,7 +2,7 @@
 
 > 在 MLA／DeepSeekMoE 基础上，以路由偏置代替主要均衡损失、加入顺序多 token 预测，并通过 FP8、DualPipe 和通信优化完成大规模训练。
 >
-> DeepSeek-AI，2024 年 12 月 · [技术报告 v2](https://arxiv.org/abs/2412.19437v2) · [官方仓库](https://github.com/deepseek-ai/DeepSeek-V3) · [补充解读](DeepSeek-V3解读.md)
+> DeepSeek-AI，2024 年 12 月 · [技术报告 v2](https://arxiv.org/abs/2412.19437v2) · [官方仓库](https://github.com/deepseek-ai/DeepSeek-V3)
 
 DeepSeek-V3 同时处理两个目标：在较少激活计算下提高模型能力，以及使大规模细粒度 MoE 真正在有限集群上高效运行。它沿用 MLA 压缩 KV、用共享与路由专家扩容，再通过动态路由偏置平衡负载，减少强辅助损失对专业化的约束；顺序 MTP 则让同一位置学习更多未来预测。
 
@@ -262,6 +262,8 @@ RewardBench 上，V3 平均 **87.0**；maj@6 后 **89.6**，其中 Chat-Hard 79.
 额外 token 的接受率约 **85%–90%**，在对应推测解码实现下，报告约 **1.8 倍 TPS**。服务将 prefill 与 decode 分开配置：prefill 示例为 32 GPU、TP4／DP8 与 EP32；decode 为 320 GPU、TP4／DP80 与 EP320，并复制热点专家平衡负载。
 
 这组大型部署单元服务于高吞吐与延迟目标，不是加载量化权重所需的最小显卡数。它展示了计算密集的 prefill 与访存、通信敏感的 decode 为何需要不同的专家布局。
+
+**补充分析。** MTP 有两条可独立检验的收益路径。固定常规解码比较有无辅助训练的模型，衡量表示学习收益。固定同一检查点切换推测解码，记录接受长度、验证时间与每秒输出词元数，衡量服务收益。前一组的准确率增益不能直接换算成后一组的加速比。
 
 ## 结论与局限
 

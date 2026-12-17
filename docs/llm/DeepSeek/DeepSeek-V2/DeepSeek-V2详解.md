@@ -2,7 +2,7 @@
 
 > 将每层历史 K/V 联合压成低维 latent，并把位置编码独立出来；再结合共享／路由专家、受设备约束的路由与系统优化，扩大模型容量而控制计算和缓存。
 >
-> DeepSeek-AI，2024 年 5 月 · [论文 v5](https://arxiv.org/abs/2405.04434v5) · [代码与模型](https://github.com/deepseek-ai/DeepSeek-V2) · [补充解读](DeepSeek-V2解读.md)
+> DeepSeek-AI，2024 年 5 月 · [论文 v5](https://arxiv.org/abs/2405.04434v5) · [代码与模型](https://github.com/deepseek-ai/DeepSeek-V2)
 
 更大的模型不仅训练昂贵，在线生成还受 KV cache 占用和反复读取历史状态限制。DeepSeek-V2 分别改造 attention 与 FFN：MLA 用低秩联合压缩保留各 head 的表达能力，解耦 RoPE 使历史 KV 无需完整展开；DeepSeekMoE 以共享与细粒度路由专家增加总容量，再控制专家跨设备通信。
 
@@ -98,6 +98,8 @@ V2 为 60 层、hidden 5120、128 heads，内容 head 维度 128；$d_c=512$、q
 | MLA | $(d_c+d_h^R)L$ |
 
 原文将此 MLA 缓存量类比为约 2.25 组 GQA。相较实际前代 67B 的缓存减少比例，还涉及不同层数、GQA 配置等，故不能把上面同结构 MHA 的比例直接当作跨代部署数据。
+
+**补充分析。** 位置旋转随词元位置变化，直接把它放进共享低秩路径，会使原本可预先合并的投影依赖位置。把位置部分单独缓存后，内容部分仍可复用吸收后的矩阵。估算缓存时须把每个位置的共享潜向量和独立位置键都计入。
 
 ## DeepSeekMoE：容量、路由与通信一起设计
 

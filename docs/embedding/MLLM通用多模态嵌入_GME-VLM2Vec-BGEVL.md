@@ -34,4 +34,4 @@ MegaPairs 在 MMEB 微调后总体 64.1。正文的 9.1 分提升对应低分辨
 
 单向量容易接常规 ANN，但可能压缩局部证据；ColPali/ColQwen 保留多个局部表示，代价是更大索引和 MaxSim 计算。CLIP/SigLIP 双塔通常编码较轻，适合大量自然图像匹配；联合 VLM 适合需要图文交互才能理解的输入。选择取决于目标相关性和系统预算，不能仅根据参数量或是否使用 LLM 排序。
 
-进一步阅读：[GME 解读](GME/GME解读.md) · [VLM2Vec 解读](VLM2Vec/VLM2Vec解读.md) · [MegaPairs 解读](MegaPairs/MegaPairs解读.md) · [ColQwen](ColQwen/ColQwen系列详解.md)。
+进一步阅读：[GME 阅读报告](GME/GME详解.md) · [VLM2Vec 阅读报告](VLM2Vec/VLM2Vec详解.md) · [MegaPairs 阅读报告](MegaPairs/MegaPairs详解.md) · [ColQwen](ColQwen/ColQwen系列详解.md)。

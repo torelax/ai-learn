@@ -2,7 +2,7 @@
 
 > ColQwen 将页面和查询编码成多组向量，再用 ColBERT 式 MaxSim 汇总局部相关性；不同发布者与版本的骨干、维度和训练数据各不相同。
 >
-> [ColPali 源论文](https://arxiv.org/abs/2407.01449) · [ColQwen2 模型卡](https://huggingface.co/vidore/colqwen2-v1.0) · [ColQwen2.5 模型卡](https://huggingface.co/vidore/colqwen2.5-v0.2) · [Tomoro ColQwen3 模型卡](https://huggingface.co/TomoroAI/tomoro-colqwen3-embed-4b) · [补充解读](ColQwen系列解读.md) · 模型卡核对日期：2026-10-22
+> [ColPali 源论文](https://arxiv.org/abs/2407.01449) · [ColQwen2 模型卡](https://huggingface.co/vidore/colqwen2-v1.0) · [ColQwen2.5 模型卡](https://huggingface.co/vidore/colqwen2.5-v0.2) · [Tomoro ColQwen3 模型卡](https://huggingface.co/TomoroAI/tomoro-colqwen3-embed-4b) · 模型卡核对日期：2026-10-22
 
 ## 摘要
 
@@ -36,7 +36,6 @@ $$
 | colqwen2.5-v0.2 | Qwen2.5-VL-3B-Instruct | token 数 × 128 | 模型卡最多 768 图像 patch |
 
 两者支持动态分辨率并保留宽高比，通过预算约束缩放，而不是无限接受原始分辨率。更多 patch 在实验中可提高效果，同时增加编码和索引成本。
-
 
 
 ### 数据与训练
@@ -80,6 +79,8 @@ scores = model.similarity(query_vectors, page_vectors)
 该接口依据当前模型卡，要求相应版本的 `sentence-transformers[image]`（卡片为 >=6.0.0）；示意代码未在本次下载大模型执行。生产环境应固定模型 revision 和依赖版本。
 
 卡片明确指出 `colpali-engine` 0.3.13 起查询前缀变化可能使表示与原训练格式不同。因此模型权重相同也不保证向量一致：查询模板、padding、图像预算、保留哪些 token 都属于编码配置。更改这些设置后需要重新验证查询与旧索引兼容性。
+
+**补充分析。** 动态分辨率使页面向量数随尺寸和长宽比变化。容量估算应使用实际页向量总数乘以维度与每元素字节数，并另计索引开销。升级图像处理器后，先用相同页面对照缩放尺寸、有效掩码与检索排名，再决定是否重建索引。
 
 ## 局限与结论
 

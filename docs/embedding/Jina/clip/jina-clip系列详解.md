@@ -4,7 +4,7 @@
 >
 > [v1 论文](https://arxiv.org/abs/2405.20204) · [v2 论文](https://arxiv.org/abs/2412.08802)
 
-单篇正文分别见 [Jina-CLIP 精炼版](v1/Jina-CLIP详解.md)、[Jina-CLIP-v2 精炼版](v2/Jina-CLIP-v2详解.md)；补充分析见 [v1 解读](v1/Jina-CLIP解读.md) 与 [v2 解读](v2/Jina-CLIP-v2解读.md)。
+单篇正文分别见 [Jina-CLIP 精炼版](v1/Jina-CLIP详解.md)、[Jina-CLIP-v2 精炼版](v2/Jina-CLIP-v2详解.md)；补充分析见 [v1 阅读报告](v1/Jina-CLIP详解.md) 与 [v2 阅读报告](v2/Jina-CLIP-v2详解.md)。
 
 ## 为什么同时训练两种匹配
 

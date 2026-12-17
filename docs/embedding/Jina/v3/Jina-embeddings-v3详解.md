@@ -2,8 +2,7 @@
 
 > 在多语言长上下文骨干上分别训练任务 LoRA，并以 MRL 同时优化多种输出维数，兼顾检索、匹配、分类与聚类。
 >
-> [原论文](https://arxiv.org/abs/2409.10173v3) · [模型](https://huggingface.co/jinaai/jina-embeddings-v3) · [补充解读](Jina-embeddings-v3解读.md)
-
+> [原论文](https://arxiv.org/abs/2409.10173v3) · [模型](https://huggingface.co/jinaai/jina-embeddings-v3)
 
 
 ## 摘要
@@ -80,6 +79,8 @@ LoRA：对权重 $W$ 学习 $\Delta W=BA$（低秩），推理 $W'=W+BA$。五�
 评测约定（论文 §5.2）：分类 / pair-cls → classification；STS + ArguAna / CQADupstack / Quora → text-matching；其余检索 → retrieval；聚类 / rerank → separation。
 
 模型规格为 24 层、250K 词表、1024 维输出；骨干 559M 参数，含任务适配器约 572M，输入上限 8192 token。不同任务以同一骨干、不同 LoRA 生成各自表示。
+
+**补充分析。** 任务适配器会改变同一文本的向量。检索时应配对查询与文档角色，建立索引时记录适配器、维度和归一化方法。切换到对称匹配任务后，即使维度相同，也需验证旧库与新查询之间的相似度是否仍有意义。
 
 ## 训练方法
 

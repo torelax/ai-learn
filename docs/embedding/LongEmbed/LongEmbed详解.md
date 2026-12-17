@@ -2,7 +2,7 @@
 
 > 构建目标信息分散在长文档各处的检索基准，并比较分块、位置复用、位置插值及 RoPE 扩窗方法对 embedding 的影响。
 >
-> [LongEmbed: Extending Embedding Models for Long Context Retrieval](https://arxiv.org/abs/2404.12096v3) · 2024 · [代码与数据](https://github.com/dwzhu-pku/LongEmbed) · [补充解读](LongEmbed解读.md)
+> [LongEmbed: Extending Embedding Models for Long Context Retrieval](https://arxiv.org/abs/2404.12096v3) · 2024 · [代码与数据](https://github.com/dwzhu-pku/LongEmbed)
 
 
 ## 摘要
@@ -41,7 +41,6 @@ LongEmbed 的两个设计原则是：文档足够长，目标信息尽可能分�
 | Needle | 事实问题 → 含对应事实的长文 | 400 | 800（分八组） | 按长度控制 |
 
 
-
 ### 合成任务
 
 合成任务覆盖约 256、512、1k、2k、4k、8k、16k、32k token，各长度 50 查询、100 候选；为适配不同 tokenizer，词数按约 0.75 word/token 控制。Passkey 在重复背景中插入目标，Needle 把 GPT-4 生成的事实放入长文章，位置可变。前者与后者并非同一种难度。
@@ -49,7 +48,6 @@ LongEmbed 的两个设计原则是：文档足够长，目标信息尽可能分�
 ![原论文图 3：Passkey 与 Needle 构造](figs/S3-F3-01.png)
 
 图中目标事实位于前后背景之间，评测可改变插入位置与文档长度，避免模型只记开头。合成任务使用 Acc@1，真实任务使用 nDCG@10；论文平均值混合了这两类指标。
-
 
 
 ### 真实任务
@@ -61,7 +59,6 @@ LongEmbed 的两个设计原则是：文档足够长，目标信息尽可能分�
 ### APE 与 RoPE
 
 **APE**把位置查表向量加到 token 表示上，原始位置表有长度上限。**RoPE**在各层 query/key 上施加旋转，注意力中的位置项依赖相对距离；原频率常写作 $\theta_j=10000^{-2j/d}$。
-
 
 
 ### 扩展 APE 模型
@@ -123,6 +120,8 @@ E5-Mistral 扩到 32k 后，PCW 平均 68.7、GP 64.7、PI 59.4、SelfExtend 72.
 ![原论文图 5：APE 扩窗方法与进一步训练](figs/S5-F5-01.png)
 
 进一步训练新增位置向量通常优于纯即插即用的 APE 扩窗；PI 后微调总体优于 RP 后微调。附录还给出各倍率下 SelfExtend 的局部窗口与组大小，以及 NTK 基数参数，表明这些是有具体配置的实验。
+
+**补充分析。** 把同一段证据依次移到文档开头、中间和末尾，再逐步加入主题相近的干扰段。只有末尾失败时先检查截断，各位置都随干扰增多而退化时再比较单向量聚合、分块和多向量检索。比较时固定返回的总词元预算。
 
 ## 结论
 

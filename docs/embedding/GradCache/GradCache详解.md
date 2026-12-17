@@ -2,7 +2,7 @@
 
 > 先缓存整个大 batch 的表示梯度，再逐小 batch 重算编码器并反传，把跨样本对比损失与编码器激活内存解耦。
 >
-> Luyu Gao、Yunyi Zhang、Jiawei Han、Jamie Callan · RepL4NLP 2021 · [论文](https://aclanthology.org/2021.repl4nlp-1.31/) · [arXiv v2](https://arxiv.org/abs/2101.06983v2) · [官方代码](https://github.com/luyug/GradCache) · [补充解读](GradCache解读.md)
+> Luyu Gao、Yunyi Zhang、Jiawei Han、Jamie Callan · RepL4NLP 2021 · [论文](https://aclanthology.org/2021.repl4nlp-1.31/) · [arXiv v2](https://arxiv.org/abs/2101.06983v2) · [官方代码](https://github.com/luyug/GradCache)
 
 
 ## 摘要
@@ -38,7 +38,6 @@ $$
 $$
 
 每个查询的分母依赖整个文档集合。将 batch 分成独立小块并分别计算损失，改变了 softmax 分母，也改变了梯度；累积参数梯度不能恢复没参与比较的负例。
-
 
 
 ### 计算分析
@@ -78,6 +77,8 @@ $$
 4. **统一更新参数。** 全部小块完成后执行一次 optimizer step。
 
 编码器峰值激活由小 batch 控制。缓存规模约为 $(|S|+|T|)d$ 个浮点数，远小于为整个 batch 保存每层激活，但仍随 batch 线性增长。若直接构造所有 query–document 分数，还会有二次增长的相似度矩阵；“近乎恒定显存”主要针对论文原先的编码器内存瓶颈。
+
+**补充分析。** 以两条样本为例，每次只编码一条，直接在各微批内计算单正例对比损失时，分母里只有正例，损失恒为零。梯度缓存先把两条表示放进同一个分母，再将各自的表示梯度传回编码器。重算需复用对应的 dropout 随机状态，并避免重复更新有状态层。
 
 ### 多 GPU 训练
 

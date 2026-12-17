@@ -2,8 +2,7 @@
 
 > 将双向 ALiBi 加入 BERT，在短序列上预训练并进行文本对、难负例训练，让单向量编码支持最长 8192 token。
 >
-> [原论文](https://arxiv.org/abs/2310.19923v4) · [官方模型](https://huggingface.co/jinaai/jina-embeddings-v2-base-en) · [补充解读](Jina-embeddings-v2解读.md)
-
+> [原论文](https://arxiv.org/abs/2310.19923v4) · [官方模型](https://huggingface.co/jinaai/jina-embeddings-v2-base-en)
 
 
 ## 摘要
@@ -73,7 +72,6 @@ $m_h$ 为各头按预设规则确定的固定斜率。距离偏置左右对称�
   - Small / Base：**GEGLU**（GELU 门控）；
   - Large：**ReGLU**（ReLU）——作者观察到 Large + GEGLU 虽早期 MLM 好看，但训练不稳。
 - LayerNorm：采用 Transformer 经典 **post-LN**；试过 pre-LN（Megatron / Nguyen–Salazar）未见稳定或效果收益，故未采用。
-
 
 
 ### 数据
@@ -197,11 +195,6 @@ InfoNCE 的有效负例数随 batch 线性增。作者用：
 ### Jina BERT：语言建模与 GLUE
 
 
-
-
-
-
-
 微调后提交 GLUE test：Jina BERT Base 平均约 **80.7**，Large **81.6**——低于 RoBERTa Large 峰值，但对「嵌入底座」够用；重点证据是 **长序列 MLM 外推曲线平坦**。
 
 ### Jina Embeddings v2
@@ -246,6 +239,8 @@ MTEB 文本普遍偏短，测不出 8K。作者补充：
 #### LoCo（论文 Table 11）
 
 `jina-base-v2`（137M, 8192）avg nDCG@10 **85.4**；`jina-small-v2` **83.4**。对比：M2-BERT-32768 微调后可更高，但 jina-base-v2 在 **未专门为 LoCo 微调** 的设定下已接近一众 512 模型的微调版，并远好于当时部分闭源长上下文 API 在该榜的表现（表内 ada / voyage 等分数需注意评测设定差异）。
+
+**补充分析。** 验证长文表示时，可固定证据句，在它前后逐渐加入无关文本。若模型始终能读到证据，检索排名却随文档变长而下降，瓶颈可能来自池化后的信息稀释。与分块索引比较时还应报告每篇向量数和去重后的文档召回率。
 
 ### 骨干的长序列外推
 

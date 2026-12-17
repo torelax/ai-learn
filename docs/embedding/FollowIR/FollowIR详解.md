@@ -2,7 +2,7 @@
 
 > 固定查询，只修改“什么文档才算相关”的自然语言条件，观察排序能否正确改变，并用真实 TREC 指令训练更会遵循要求的重排模型。
 >
-> [FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions](https://arxiv.org/abs/2403.15246v3) · 2024 · [项目与代码](https://github.com/jhu-clsp/FollowIR) · [补充解读](FollowIR解读.md)
+> [FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions](https://arxiv.org/abs/2403.15246v3) · 2024 · [项目与代码](https://github.com/jhu-clsp/FollowIR)
 
 
 ## 摘要
@@ -68,6 +68,8 @@ p(r_o,r_n)=
 $$
 
 应该被排除的文档排名下降时得正分，反而上升得负分，没变化得零分；先在每条查询内部平均，再对查询宏平均，避免相关文档多的查询占过大权重。该指标关注变化方向和相对幅度，不替代整体排名质量。
+
+**补充分析。** 固定查询和候选，先要求“介绍治疗方法”，再增加“排除动物实验”。只含动物实验的文档应下降，仍符合条件的临床研究应保持靠前。p-MRR 侧重相关性发生变化的文档，需结合常规排序指标检查其余相关结果是否也被误降。
 
 ## 评估指令遵循
 

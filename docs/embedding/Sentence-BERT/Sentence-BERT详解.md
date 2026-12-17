@@ -2,7 +2,7 @@
 
 > Sentence-BERT 让共享参数的 BERT 分别编码句子，通过 NLI、相似度或三元组目标微调，使句向量能直接用余弦比较并支持预计算。
 >
-> Nils Reimers、Iryna Gurevych · EMNLP-IJCNLP 2019 · [原论文](https://arxiv.org/abs/1908.10084v1) · [代码](https://github.com/UKPLab/sentence-transformers) · [补充解读](Sentence-BERT解读.md)
+> Nils Reimers、Iryna Gurevych · EMNLP-IJCNLP 2019 · [原论文](https://arxiv.org/abs/1908.10084v1) · [代码](https://github.com/UKPLab/sentence-transformers)
 
 ## 摘要
 
@@ -41,6 +41,8 @@ x=[u;v;\lvert u-v\rvert],\qquad p=\operatorname{softmax}(Wx+b).
 $$
 
 这里把原文公式按列向量约定展开，$W\in\mathbb R^{k\times3d}$，$k$ 是标签数。NLI 使用蕴含、矛盾、中立三分类交叉熵。分类头学习如何从两个独立表示判断关系，从而将句级语义监督传入编码器；实际相似度推理时移除分类头。
+
+**补充分析。** NLI 分类器可以借助两个句向量的差异识别矛盾，部署时若只计算余弦相似度，分类头学到的判断规则不会随之保留。可将同义改写、否定句与无关句组成三元对照，检查向量空间对主题与真值的区分。
 
 ### 回归目标
 

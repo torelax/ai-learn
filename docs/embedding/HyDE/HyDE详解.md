@@ -2,7 +2,7 @@
 
 > 先让指令语言模型写出“可能回答查询的文档”，再用无监督对比编码器把它映射到真实文档的向量空间中进行检索。
 >
-> Luyu Gao、Xueguang Ma、Jimmy Lin、Jamie Callan · ACL 2023 · [论文](https://aclanthology.org/2023.acl-long.99/) · [arXiv v1](https://arxiv.org/abs/2212.10496v1) · [代码](https://github.com/texttron/hyde) · [补充解读](HyDE解读.md)
+> Luyu Gao、Xueguang Ma、Jimmy Lin、Jamie Callan · ACL 2023 · [论文](https://aclanthology.org/2023.acl-long.99/) · [arXiv v1](https://arxiv.org/abs/2212.10496v1) · [代码](https://github.com/texttron/hyde)
 
 
 ## 摘要
@@ -66,6 +66,8 @@ $$
 
 这个过程并没有事实验证器。错误实体或主题若占主导，向量仍可能被带偏。论文的结论是特定实验中整体检索质量改善，不是“编码后幻觉必然被消除”。
 
+**补充分析。** 若查询存在两种含义，多篇假想文档可能分别落在两个语义簇中。取均值会把查询移向两簇之间。可在相同总候选预算下比较均值检索和逐篇检索后融合，并保留原始查询作为对照。最终引用应来自检出的真实文档。
+
 ## 实验
 
 ### 设置：实现、数据集与对照
@@ -87,7 +89,6 @@ $$
 | Contriever-FT（有监督参照） | 62.1 | 83.6 | 63.2 | 85.8 |
 
 HyDE 显著改善无监督基线，DL19 的召回甚至超过这里的有监督参照，但 DL20 的前排精度仍低于 Contriever-FT。召回和前排排序应分别看。
-
 
 
 ### 低资源检索

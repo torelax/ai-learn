@@ -2,7 +2,7 @@
 
 > SigLIP 将图文配对改为独立的二分类目标，省去跨候选 softmax 归一化，便于分块计算，并系统检验 batch、负例比例与训练稳定性。
 >
-> Xiaohua Zhai 等 · ICCV 2023 · [原论文](https://arxiv.org/abs/2303.15343v4) · [代码](https://github.com/google-research/big_vision) · [补充解读](SigLIP解读.md)
+> Xiaohua Zhai 等 · ICCV 2023 · [原论文](https://arxiv.org/abs/2303.15343v4) · [代码](https://github.com/google-research/big_vision)
 
 ## 摘要
 
@@ -65,7 +65,6 @@ $$
 ### SigLiT：扩大 batch 的极限
 
 SigLiT 固定 ViT-g 视觉编码器，预计算图像表示，只训练文本塔。batch 从 512 扫到约 1M，小于 16k 时 sigmoid 明显优于 softmax，大 batch 后差距缩小。
-
 
 
 各设备交换局部文本块，计算当前图文配对后累加损失，不必同时物化全局相似度矩阵。
@@ -134,6 +133,8 @@ ImageNet 在 32k 后基本持平，多语检索反而下降，说明扩大 batch
 | 0 | $\log1$ | 53.7 | 73.2 | 53.8 |
 
 原文表 3，Base、8k batch、900M 已见样本。负偏置与合理尺度共同避免早期大幅纠正负例先验；仅加入一个初值为零的偏置并不等价。
+
+**补充分析。** 若批内每张图有一个正例和其余负例，所有配对起初共享一个常数预测，则二元交叉熵的最优预测概率为批大小的倒数。批大小为 256 时，对应 logit 约为 −5.54。偏置可以吸收这种先验不平衡，分块计算则只改变同时驻留的分数数量。
 
 ### 标签噪声稳健性
 

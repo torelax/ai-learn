@@ -2,7 +2,7 @@
 
 > 在 T5 编码器上先做大规模文本对比训练，再以过滤后的三元组和否定样本微调，重点研究数据质量如何影响句向量。
 >
-> [Jina Embeddings: A Novel Set of High-Performance Sentence Embedding Models](https://arxiv.org/abs/2307.11224v3) · 2023 · [官方模型](https://huggingface.co/jinaai/jina-embedding-b-en-v1) · [补充解读](Jina-embeddings-v1解读.md)
+> [Jina Embeddings: A Novel Set of High-Performance Sentence Embedding Models](https://arxiv.org/abs/2307.11224v3) · 2023 · [官方模型](https://huggingface.co/jinaai/jina-embedding-b-en-v1)
 
 
 ## 摘要
@@ -36,6 +36,8 @@
 论文用三句话说明问题：“一对情侣手牵手走在街上”“一对情侣一起走路”“一对情侣没有一起走路”。某些句向量会因词面高度接近，将后两句的相似度打得高于前两句。
 
 作者以 SNLI 蕴含关系构造 $(anchor,entailment)$ 正对，再让 GPT-3.5 生成与 entailment 句法接近、但与前两句矛盾的 negative，得到专项三元组，纳入第二阶段训练。测试集分别衡量模型能否克服主题重叠及更强的词面相似性。
+
+**补充分析。** “药物有效”与“药物无效”在真假判断中相反，在检索疗效争议时却都相关。用否定构造负例前应先确定任务要求的是语义等价、立场一致还是主题相关。否则一致性过滤也可能把有用的反例排除。
 
 ### 数据组成
 

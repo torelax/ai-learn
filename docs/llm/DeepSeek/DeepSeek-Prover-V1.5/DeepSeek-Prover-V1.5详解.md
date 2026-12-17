@@ -2,7 +2,7 @@
 
 > 💡 Prover-V1.5 用 Lean 验证结果做 GRPO 强化学习，并把完整证明拆成可恢复的 tactic 状态树，以发现新状态的内在奖励驱动搜索。
 >
-> [论文](https://arxiv.org/abs/2408.08152) · [官方仓库](https://github.com/deepseek-ai/DeepSeek-Prover-V1.5) · [补充解读](DeepSeek-Prover-V1.5解读.md)
+> [论文](https://arxiv.org/abs/2408.08152) · [官方仓库](https://github.com/deepseek-ai/DeepSeek-Prover-V1.5)
 
 初代 Prover 依靠大规模合成数据和反复生成完整证明，但错误发生后，前面已经正确的步骤往往也被丢弃。V1.5 围绕这个问题改进训练与推理两侧：训练时加入自然语言解释、Lean 中间状态和验证反馈；推理时保留有效证明前缀，通过 truncate-and-resume 继续搜索。论文还针对“只有完整证明才有奖励”的稀疏反馈，设计 RMaxTS，让发现新的 tactic 状态也能获得搜索奖励。7B 模型因此从独立整篇采样进一步发展为与证明助手交互的系统，在 miniF2F 与本科数学 ProofNet 上同时验证训练和搜索收益。
 
@@ -61,6 +61,8 @@ $$
 其中 $W_\gamma=\sum_t\gamma^{N-t}R(\tau_t)$，$N_\gamma=\sum_{t=0}^{N-1}\gamma^t$，$\gamma=0.99$。折扣针对历史搜索反馈的新旧程度，不是对同一条 proof 中未来步骤的回报折扣。
 
 并行采用每节点 256 个 MCTS runners、每树 32 个线程，GPU 批量生成，CPU Lean 异步验证；在途任务暂时回传零作为 virtual loss，减少线程都选同一分支。
+
+**补充分析。** 搜索中的新状态奖励用于分配后续探索预算，最终成功仍由 Lean 检查整份证明。比较整段采样与逐步搜索时，除成功题数外，还应对齐生成词元、检查器调用次数和墙钟时间。复用中间状态是否值得，取决于节省的重算量。
 
 ## 评测设置与主结果
 

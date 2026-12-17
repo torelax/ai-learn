@@ -26,4 +26,4 @@ NaFlex 进一步支持保持宽高比和可变分辨率；其具体训练组合�
 
 零样本分类测试图文对齐；线性探测测试冻结表示中有多少可用信息；接入 VLM 后的任务成绩还受语言模型和适配训练影响。图文检索也要区分图搜文与文搜图以及 Recall@K。两代模型跨参数量、数据和分辨率的总分差异不能全部归功于 sigmoid 损失。
 
-进一步解释见 [SigLIP 解读](SigLIP/SigLIP解读.md) 与 [SigLIP 2 解读](SigLIP2/SigLIP2解读.md)。
+进一步解释见 [SigLIP 阅读报告](SigLIP/SigLIP详解.md) 与 [SigLIP 2 阅读报告](SigLIP2/SigLIP2详解.md)。

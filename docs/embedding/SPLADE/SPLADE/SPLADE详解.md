@@ -2,7 +2,7 @@
 
 > SPLADE 用预训练语言模型预测词表权重，将词项扩展、对数饱和与稀疏正则联合训练，使语义检索仍能使用倒排索引。
 >
-> Thibault Formal、Benjamin Piwowarski、Stéphane Clinchant · SIGIR 2021 · [原论文](https://arxiv.org/abs/2107.05720v1) · [代码](https://github.com/naver/splade) · [补充解读](SPLADE解读.md)
+> Thibault Formal、Benjamin Piwowarski、Stéphane Clinchant · SIGIR 2021 · [原论文](https://arxiv.org/abs/2107.05720v1) · [代码](https://github.com/naver/splade)
 
 ## 摘要
 
@@ -123,6 +123,8 @@ MS MARCO passage 有约 880 万段落，训练查询为数十万量级，每查�
 图中每个点对应一组查询／文档正则系数。SPLADE 的曲线比未采用对数饱和的 ST expansion 更有利；在相近 FLOPS 下，FLOPS 正则通常也比 $\ell_1$ 获得更好的排序效果。强正则的 SPLADE 仍可达到 **FLOPS .05、MRR@10 .296**，说明模型能在较低计算预算下保留一定语义收益。
 
 这里的 FLOPS 估计基于词项激活概率及约 100k 开发查询，其含义是查询和文档需要相乘的共享非零维度数量；真实服务延迟还受索引及检索实现影响。
+
+**补充分析。** 每篇文档激活同样多的词项，查询代价仍可能相差几个数量级。若查询扩展出的词项出现在 80% 的文档中，它的倒排表远长于只覆盖 0.1% 文档的词项。评估稀疏正则时，可同时报告文档非零项数、查询触达的倒排表长度之和与尾延迟。
 
 ### 扩展起了什么作用
 
