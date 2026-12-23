@@ -1,0 +1,110 @@
+name: Publish knowledge site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+      - 'scripts/site/**'
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-torelax-github-io
+  cancel-in-progress: false
+
+jobs:
+  build:
+    outputs:
+      artifact: ${{ steps.bundle.outputs.artifact-id }}
+    if: github.repository == 'torelax/ai-learn' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Strict MkDocs build
+        run: |
+          scripts/site/site.sh check
+          test -s site/index.html
+          test -s site/sitemap.xml
+          test -s site/search/search_index.json
+          git rev-parse HEAD > site/site-revision.txt
+          tar -C site -cf "$RUNNER_TEMP/site.tar" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: bundle
+        with:
+          name: site-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+      - name: Prepare verified site
+        run: |
+          mkdir site
+          tar -xf site.tar -C site
+          test -s site/index.html
+          test -s site/search/search_index.json
+          test -s site/sitemap.xml
+          grep -Eq '^[a-f0-9]{40}$' site/site-revision.txt
+          test -z "$(find site -type l -print -quit)"
+          touch site/.nojekyll
+      - name: Check publishing access
+        env:
+          HAS_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN != '' }}
+        run: |
+          if [[ "$HAS_TOKEN" != true ]]; then
+            echo "::error::Set PAGES_DEPLOY_TOKEN in ai-learn Actions secrets. See scripts/README.md."
+            exit 1
+          fi
+      - name: Check out Pages repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: torelax/torelax.github.io
+          ref: main
+          path: pages
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+      - name: Publish static files
+        run: |
+          revision=$(cat site/site-revision.txt)
+          rsync -a --delete --exclude='/.git' --exclude='/.github' --exclude='/CNAME' site/ pages/
+          cd pages
+          git add -A
+          if ! git diff --cached --quiet; then
+            git diff --cached --shortstat
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -qm "deploy: ai-learn@$revision"
+            git push origin HEAD:main
+          fi
+      - name: Verify live revision
+        run: |
+          revision=$(cat site/site-revision.txt)
+          for attempt in {1..40}; do
+            live=$(curl -fsS --max-time 10 "https://torelax.github.io/site-revision.txt?v=$revision-$attempt" || true)
+            if [[ "$live" == "$revision" ]]; then
+              echo "Published https://torelax.github.io/ from $revision" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "::error::Check the Pages deployment in torelax/torelax.github.io."
+          exit 1

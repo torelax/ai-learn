@@ -29,7 +29,7 @@
 
 ## GitHub Pages 构建与发布
 
-源码在 [torelax/ai-learn](https://github.com/torelax/ai-learn)，公开站点为 [torelax.github.io](https://torelax.github.io/)。GitHub Pages 从 [发布仓库](https://github.com/torelax/torelax.github.io) 的 `main` 根目录提供服务。**推送源码或运行 check 都不会更新线上站点。**
+源码在 [torelax/ai-learn](https://github.com/torelax/ai-learn)，公开站点为 [torelax.github.io](https://torelax.github.io/)。GitHub Pages 从 [发布仓库](https://github.com/torelax/torelax.github.io) 的 `main` 根目录提供服务。**推送到 main 的文档、站点配置、构建脚本和发布工作流变更会触发自动发布。** 本地 check 不发布。
 
 在仓库根目录执行。脚本优先使用 uv 和固定版本的 `scripts/site/requirements.txt`，缺少 uv 时使用 `.venv-site/`。
 
@@ -40,7 +40,13 @@
 | `scripts/site/site.sh serve` | 本地预览，默认地址为 `http://127.0.0.1:8732/` |
 | `scripts/site/site.sh deploy` | 重新构建，准备发布差异，确认后提交并推送到 Pages 仓库。明确授权且已核对范围时可用 `deploy -y` |
 
-### 发布前
+### 自动发布（默认）
+
+- [发布工作流](.github/workflows/publish-site.yml) 串行处理 main 的更新。源码推送前检查公开范围，确认无敏感材料。不要在推送后重复手工部署。
+- 检查 [Actions 运行结果](https://github.com/torelax/ai-learn/actions/workflows/publish-site.yml)。构建通过后，单独的发布任务同步静态文件，并通过线上 `site-revision.txt` 验证实际发布的源码版本。首次授权与失败恢复见[脚本说明](scripts/README.md#部署到-github-pages)。
+- 手动重建优先在 Actions 对 main 执行 Run workflow。仅在需要本地应急发布时使用下列步骤，避免和自动任务同时推送。
+
+### 本地应急发布
 
 - 核对 `git status`、发布目标、Git 写权限及 `rsync`。默认使用上述仓库、分支与站点地址，检查 `PAGES_REPO`、`PAGES_BRANCH`、`SITE_URL` 是否被覆盖。若同时要求提交和发布，先提交并推送源码，再从验证过的版本发布。
 - 先运行严格检查。部署脚本按**当前工作区**重新构建，可能包含未提交文件。检查公开范围，尤其是索引、图片和搜索结果。PDF、本地 HTML、未引用图片和阅读指南按现有配置不发布。

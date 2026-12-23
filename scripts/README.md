@@ -57,6 +57,20 @@ clone 后只需要 Python ≥ 3.10：有 [uv](https://docs.astral.sh/uv/) 时在
 
 ### 部署到 GitHub Pages
 
+[Publish knowledge site](../.github/workflows/publish-site.yml) 监听 `ai-learn/main` 的 `docs/**`、`mkdocs.yml`、`scripts/site/**` 和该工作流自身的更新。推送后自动执行严格构建，通过后将产物交给独立的发布任务。任务读取最新 main，串行发布，保留目标仓库的 `.github/`、`CNAME` 和 `.nojekyll`。失败的构建不会覆盖线上内容。
+
+#### 首次授权与维护
+
+1. 发布仓库的 Pages 来源保持 **Deploy from a branch → main → / (root)**。默认的 `GITHUB_TOKEN` 只适用于当前仓库，跨仓库发布需要独立凭据。
+2. 在 GitHub [创建细粒度令牌](https://github.com/settings/personal-access-tokens/new)，选择资源所有者 `torelax`，仅允许 `torelax.github.io` 仓库的 **Contents → Read and write**，其余保留默认值。设置有效期并在到期前轮换。
+3. 在 [ai-learn 的 Actions Secrets](https://github.com/torelax/ai-learn/settings/secrets/actions) 中添加仓库密钥 `PAGES_DEPLOY_TOKEN`。不要把令牌写进代码、日志、聊天或命令行参数。发布凭据只供发布任务使用。
+4. 在 [Actions](https://github.com/torelax/ai-learn/actions/workflows/publish-site.yml) 选择 **Run workflow → main**。检查 build、publish 和[目标仓库 Pages 部署](https://github.com/torelax/torelax.github.io/actions)。核对 [线上源码版本](https://torelax.github.io/site-revision.txt) 与实际构建的提交。
+5. 构建失败时修正文档或依赖后推送。遇到写入权限错误时检查密钥、过期时间与分支保护。版本验证超时先检查目标部署，确认后再运行工作流。回滚时在源码仓库撤销有问题的文档提交并推送，避免直接修改生成文件。
+
+#### 本地应急发布
+
+本地发布前确认自动任务已结束。以下脚本独立构建当前工作区，不经过 Actions 的发布任务。
+
 站点发布在 https://torelax.github.io/ ，发布仓库是 [torelax/torelax.github.io](https://github.com/torelax/torelax.github.io)。构建产物只进那个仓库，不进本仓库历史。
 
 ```bash

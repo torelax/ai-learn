@@ -51,7 +51,7 @@ scripts/site/site.sh serve   # 本地预览 http://127.0.0.1:8732
 scripts/site/site.sh build   # 构建到 site/
 ```
 
-只需 Python ≥ 3.10，依赖自动安装；部署到 GitHub Pages 等细节见 [scripts/README.md](scripts/README.md)。
+本地预览需 Python ≥ 3.10，依赖自动安装。main 分支的文档更新由 [GitHub Actions](.github/workflows/publish-site.yml) 自动构建并发布，首次授权与手动重跑见[部署说明](scripts/README.md#部署到-github-pages)。
 
 ## 贡献
 
