@@ -1,6 +1,6 @@
 # ai-learn 知识库
 
-Embedding、大模型与后训练方向的论文研读和技术调研笔记。**Markdown 是唯一源文件**，站点由 `scripts/site/site.sh build` 生成到仓库根目录的 `site/`，不入库。
+Embedding、大模型与后训练方向的论文研读和技术调研笔记。正文以 Markdown 为准，推送到主分支后由 GitHub Actions 自动更新[在线知识库](https://torelax.github.io/)。
 
 ## 领域
 
@@ -26,3 +26,13 @@ Embedding、大模型与后训练方向的论文研读和技术调研笔记。**
 | `figs/` | 论文原图，优先取自 arXiv HTML / ar5iv |
 
 论文 PDF 只保存在仓库中，不发布到站点；阅读原文请用各篇文首的 arXiv 链接。
+
+## 站点构建与自动发布
+
+在仓库根目录运行 `scripts/site/site.sh serve` 可本地预览，运行 `scripts/site/site.sh check` 可严格构建并检查链接。生成的 `site/` 目录无需提交。
+
+将 `docs/` 下的文档或图片变更推送到 `torelax/ai-learn` 的 `main` 分支后，[发布工作流](https://github.com/torelax/ai-learn/actions/workflows/publish-site.yml) 会自动执行严格构建。修改 `mkdocs.yml`、`scripts/site/` 或发布工作流本身也会触发构建。
+
+构建通过后，工作流将静态文件推送到 [torelax/torelax.github.io](https://github.com/torelax/torelax.github.io) 的 `main` 分支，由 [GitHub Pages](https://github.com/torelax/torelax.github.io/actions) 发布。构建失败时，线上站点保留上一版。
+
+可查看[线上版本](https://torelax.github.io/site-revision.txt)，将其中的提交 SHA 与 `ai-learn` 本次构建的源码提交比对。需要重新发布时，在发布工作流中选择 **Run workflow**，分支选 `main`。
