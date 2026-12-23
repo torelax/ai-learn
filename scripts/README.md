@@ -57,12 +57,14 @@ clone 后只需要 Python ≥ 3.10：有 [uv](https://docs.astral.sh/uv/) 时在
 
 ### 部署到 GitHub Pages
 
-站点发布在 https://torelax.github.io/ ，源仓库是 [torelax/torelax.github.io](https://github.com/torelax/torelax.github.io)。构建产物只进那个仓库，不进本仓库历史。
+站点发布在 https://torelax.github.io/ ，发布仓库是 [torelax/torelax.github.io](https://github.com/torelax/torelax.github.io)。构建产物只进那个仓库，不进本仓库历史。
 
 ```bash
+scripts/site/site.sh check         # 严格构建并检查链接，仅在本地运行
 scripts/site/site.sh deploy        # 构建并显示变更摘要，确认后推送；加 -y 跳过确认
 ```
 
+- 发布前检查 Git 写权限和 `rsync`，发布后核对工作流与线上内容。完整流程见 [GitHub Pages 构建与发布](../AGENTS.md#github-pages-构建与发布)。
 - Pages 仓库的内容完全由 `site/` 决定，那边手工加的文件会在下次部署时被删除
 - 脚本把 `site/` 同步到 `.site-deploy/`（Pages 仓库的本地克隆，已 gitignore），写入 `.nojekyll`，提交信息带上本仓库的 commit
 - 走 HTTPS 推送，使用本机 git 凭据；换仓库或子路径时设置 `PAGES_REPO`、`PAGES_BRANCH`、`SITE_URL`
@@ -70,7 +72,7 @@ scripts/site/site.sh deploy        # 构建并显示变更摘要，确认后推�
 
 ## 论文工具
 
-论文目录约定见 [AGENTS.md](../AGENTS.md)：`docs/<领域>/<专题>/<Name>/{<Full Title>_<arxiv>.pdf, zh.md, figs/}`。所有工具的路径参数可以写成相对当前目录，也可以写成相对 `docs/`，在仓库任意位置运行均可。
+论文目录约定见[阅读笔记指南](../docs/paper-reading-guide.md)：`docs/<领域>/<专题>/<Name>/{<Full Title>_<arxiv>.pdf, zh.md, figs/}`。所有工具的路径参数可以写成相对当前目录，也可以写成相对 `docs/`，在仓库任意位置运行均可。
 
 | 脚本 | 用途 | 外部依赖 |
 |------|------|----------|
